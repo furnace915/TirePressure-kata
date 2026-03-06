@@ -25,7 +25,7 @@ namespace TirePressure
         private class AlarmTestDouble(double samplePressure) : Alarm
         {
             
-            private double samplePressure = samplePressure;
+            private readonly double samplePressure = samplePressure;
 
             protected override double PopNextPressurePsiValue()
             {
