@@ -13,5 +13,25 @@ namespace TirePressure
             Alarm alarm = new Alarm();
             Assert.False(alarm.AlarmOn);
         }
+
+        [Fact]
+        public void AlarmOnWhenPressureTooLow()
+        {
+            var alarm = new AlarmTestDouble(16d);
+            alarm.Check();
+            Assert.True(alarm.AlarmOn);
+        }
+        
+        private class AlarmTestDouble(double samplePressure) : Alarm
+        {
+            
+            private double samplePressure = samplePressure;
+
+            protected override double PopNextPressurePsiValue()
+            {
+                return samplePressure;
+            }
+        }
+
     }
 }

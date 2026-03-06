@@ -15,13 +15,17 @@ namespace TirePressure
 
         public void Check()
         {
-            double psiPressureValue = _sensor.PopNextPressurePsiValue();
-
+            double psiPressureValue = PopNextPressurePsiValue();
             if (psiPressureValue < LowPressureThreshold || HighPressureThreshold < psiPressureValue)
             {
                 _alarmOn = true;
                 _alarmCount += 1;
             }
+        }
+
+        protected virtual double PopNextPressurePsiValue()
+        {
+            return _sensor.PopNextPressurePsiValue();
         }
 
         public bool AlarmOn
