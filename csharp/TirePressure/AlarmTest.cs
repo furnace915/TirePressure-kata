@@ -22,6 +22,14 @@ namespace TirePressure
             Assert.True(alarm.AlarmOn);
         }
         
+        [Fact]
+        public void AlarmOnWhenPressureTooHigh()
+        {
+            var alarm = new AlarmTestDouble(22d);
+            alarm.Check();
+            Assert.True(alarm.AlarmOn);
+        }
+        
         private class AlarmTestDouble(double samplePressure) : Alarm
         {
             
