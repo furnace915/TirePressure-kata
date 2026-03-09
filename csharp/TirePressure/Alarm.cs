@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace TirePressure
+﻿namespace TirePressure
 {
     public class Alarm
     {
