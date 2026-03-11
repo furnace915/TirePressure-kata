@@ -2,7 +2,7 @@ using System;
 
 namespace TirePressure
 {
-    public class Sensor
+    public class Sensor: ISensor
     {
         const double Offset = 16;
 
