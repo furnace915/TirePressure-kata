@@ -18,17 +18,12 @@ public class Alarm
 
     public void Check()
     {
-        double psiPressureValue = PopNextPressurePsiValue();
+        double psiPressureValue = _sensor.PopNextPressurePsiValue();
         if (psiPressureValue < LowPressureThreshold || HighPressureThreshold < psiPressureValue)
         {
             _alarmOn = true;
             _alarmCount += 1;
         }
-    }
-
-    protected virtual double PopNextPressurePsiValue()
-    {
-        return _sensor.PopNextPressurePsiValue();
     }
 
     public bool AlarmOn
