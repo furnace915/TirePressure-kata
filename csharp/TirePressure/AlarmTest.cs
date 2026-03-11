@@ -28,6 +28,20 @@ namespace TirePressure
             sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
         }
         
+        [Fact]
+        public void AlarmTriggeredWhenPressureTooHigh()
+        {
+            var sensorMock = new Mock<ISensor>();
+            
+            sensorMock.Setup(s => s.PopNextPressurePsiValue())
+                .Returns(22d);
+            
+            Alarm alarm = new Alarm(sensorMock.Object);
+            alarm.Check();
+            Assert.True(alarm.AlarmOn);
+            sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
+        }
+        
 
         [Fact]
         public void AlarmOnWhenPressureTooLow()
