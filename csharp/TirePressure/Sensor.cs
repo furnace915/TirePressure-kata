@@ -1,25 +1,24 @@
 using System;
 
-namespace TirePressure
+namespace TirePressure;
+
+public class Sensor: ISensor
 {
-    public class Sensor: ISensor
+    const double Offset = 16;
+
+    public double PopNextPressurePsiValue()
     {
-        const double Offset = 16;
+        double pressureTelemetryValue;
+        SamplePressure(out pressureTelemetryValue);
 
-        public double PopNextPressurePsiValue()
-        {
-            double pressureTelemetryValue;
-            SamplePressure(out pressureTelemetryValue);
+        return Offset + pressureTelemetryValue;
+    }
 
-            return Offset + pressureTelemetryValue;
-        }
-
-        private static void SamplePressure(out double pressureTelemetryValue)
-        {
-            // placeholder implementation that simulate a real sensor in a real tire
-            Random basicRandomNumbersGenerator = new Random();
-            pressureTelemetryValue =
-                6 * basicRandomNumbersGenerator.NextDouble() * basicRandomNumbersGenerator.NextDouble();
-        }
+    private static void SamplePressure(out double pressureTelemetryValue)
+    {
+        // placeholder implementation that simulate a real sensor in a real tire
+        Random basicRandomNumbersGenerator = new Random();
+        pressureTelemetryValue =
+            6 * basicRandomNumbersGenerator.NextDouble() * basicRandomNumbersGenerator.NextDouble();
     }
 }

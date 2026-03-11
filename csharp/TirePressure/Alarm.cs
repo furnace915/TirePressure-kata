@@ -1,39 +1,38 @@
-﻿namespace TirePressure
+﻿namespace TirePressure;
+
+public class Alarm
 {
-    public class Alarm
+    private const double LowPressureThreshold = 17;
+    private const double HighPressureThreshold = 21;
+
+    private ISensor _sensor;
+
+    bool _alarmOn = false;
+    private long _alarmCount = 0;
+
+    public Alarm(ISensor sensor)
     {
-        private const double LowPressureThreshold = 17;
-        private const double HighPressureThreshold = 21;
+        _sensor = sensor;
+    }
 
-        private ISensor _sensor;
 
-        bool _alarmOn = false;
-        private long _alarmCount = 0;
-
-        public Alarm(ISensor sensor)
+    public void Check()
+    {
+        double psiPressureValue = PopNextPressurePsiValue();
+        if (psiPressureValue < LowPressureThreshold || HighPressureThreshold < psiPressureValue)
         {
-            _sensor = sensor;
+            _alarmOn = true;
+            _alarmCount += 1;
         }
+    }
 
+    protected virtual double PopNextPressurePsiValue()
+    {
+        return _sensor.PopNextPressurePsiValue();
+    }
 
-        public void Check()
-        {
-            double psiPressureValue = PopNextPressurePsiValue();
-            if (psiPressureValue < LowPressureThreshold || HighPressureThreshold < psiPressureValue)
-            {
-                _alarmOn = true;
-                _alarmCount += 1;
-            }
-        }
-
-        protected virtual double PopNextPressurePsiValue()
-        {
-            return _sensor.PopNextPressurePsiValue();
-        }
-
-        public bool AlarmOn
-        {
-            get { return _alarmOn; }
-        }
+    public bool AlarmOn
+    {
+        get { return _alarmOn; }
     }
 }
