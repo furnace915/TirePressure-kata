@@ -21,7 +21,7 @@ public class Alarm
 
     public void Check()
     {
-        double psiPressureValue = _sensor.PopNextPressurePsiValue();
+        var psiPressureValue = _sensor.PopNextPressurePsiValue();
         if (psiPressureValue < LowPressureThreshold || HighPressureThreshold < psiPressureValue)
         {
             _alarmOn = true;
