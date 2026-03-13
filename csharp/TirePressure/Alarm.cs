@@ -2,10 +2,10 @@
 
 public class Alarm
 {
-    private static double LowPressureThreshold = 17;
-    private static double HighPressureThreshold = 21;
+    private readonly double _lowPressureThreshold;
+    private readonly double _highPressureThreshold;
 
-    private ISensor _sensor;
+    private readonly ISensor _sensor;
 
     bool _alarmOn = false;
     private long _alarmCount = 0;
@@ -13,8 +13,8 @@ public class Alarm
     public Alarm(ISensor sensor, double minValue, double maxValue)
     {
         _sensor = sensor;
-        LowPressureThreshold =  minValue;
-        HighPressureThreshold = maxValue;
+        _lowPressureThreshold =  minValue;
+        _highPressureThreshold = maxValue;
         
     }
 
@@ -22,7 +22,7 @@ public class Alarm
     public void Check()
     {
         var psiPressureValue = _sensor.PopNextPressurePsiValue();
-        if (psiPressureValue < LowPressureThreshold || HighPressureThreshold < psiPressureValue)
+        if (psiPressureValue < _lowPressureThreshold || _highPressureThreshold < psiPressureValue)
         {
             _alarmOn = true;
             _alarmCount += 1;
