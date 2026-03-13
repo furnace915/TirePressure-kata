@@ -11,7 +11,7 @@ public class AlarmTest
     [Fact]
     public void AlarmIsOffByDefault()
     {
-        Alarm alarm = new Alarm(_sensor);
+        Alarm alarm = new Alarm(_sensor, 2d, 4d);
         Assert.False(alarm.AlarmOn);
     }
 
@@ -23,7 +23,7 @@ public class AlarmTest
         sensorMock.Setup(s => s.PopNextPressurePsiValue())
             .Returns(16d);
 
-        Alarm alarm = new Alarm(sensorMock.Object);
+        Alarm alarm = new Alarm(sensorMock.Object, 17d, 21d);
         alarm.Check();
         Assert.True(alarm.AlarmOn);
         sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
@@ -51,7 +51,7 @@ public class AlarmTest
         sensorMock.Setup(s => s.PopNextPressurePsiValue())
             .Returns(22d);
 
-        Alarm alarm = new Alarm(sensorMock.Object);
+        Alarm alarm = new Alarm(sensorMock.Object, 17d, 21d);
         alarm.Check();
         Assert.True(alarm.AlarmOn);
         sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
