@@ -6,12 +6,12 @@ namespace TirePressure;
 
 public class AlarmTest
 {
-    private ISensor _sensor;
 
     [Fact]
     public void AlarmIsOffByDefault()
     {
-        Alarm alarm = new Alarm(_sensor, 2d, 4d);
+        ISensor sensor = new Sensor();
+        Alarm alarm = new Alarm(sensor, 2d, 4d);
         Assert.False(alarm.AlarmOn);
     }
 
