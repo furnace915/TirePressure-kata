@@ -1,28 +1,15 @@
 ﻿namespace TirePressure;
 
-public class Alarm
+public class Alarm(ISensor sensor, double minValue, double maxValue)
 {
-    private readonly double _lowPressureThreshold;
-    private readonly double _highPressureThreshold;
-
-    private readonly ISensor _sensor;
-
     bool _alarmOn = false;
     private long _alarmCount = 0;
-    
-    public Alarm(ISensor sensor, double minValue, double maxValue)
-    {
-        _sensor = sensor;
-        _lowPressureThreshold =  minValue;
-        _highPressureThreshold = maxValue;
-        
-    }
 
 
     public void Check()
     {
-        var psiPressureValue = _sensor.PopNextPressurePsiValue();
-        if (psiPressureValue < _lowPressureThreshold || _highPressureThreshold < psiPressureValue)
+        var psiPressureValue = sensor.PopNextPressurePsiValue();
+        if (psiPressureValue < minValue || maxValue < psiPressureValue)
         {
             _alarmOn = true;
             _alarmCount += 1;
