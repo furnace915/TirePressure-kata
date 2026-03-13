@@ -9,12 +9,7 @@ public class Alarm
 
     bool _alarmOn = false;
     private long _alarmCount = 0;
-
-    public Alarm(ISensor sensor)
-    {
-        _sensor = sensor;
-    }
-
+    
     public Alarm(ISensor sensor, double minValue, double maxValue)
     {
         _sensor = sensor;

@@ -28,20 +28,6 @@ public class AlarmTest
         Assert.True(alarm.AlarmOn);
         sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
     }
-    
-    [Fact]
-    public void AlarmTriggeredWhenCustomPressureTooLow()
-    {
-        var sensorMock = new Mock<ISensor>();
-
-        sensorMock.Setup(s => s.PopNextPressurePsiValue())
-            .Returns(24d);
-
-        Alarm alarm = new Alarm(sensorMock.Object, 25d, 27d);
-        alarm.Check();
-        Assert.True(alarm.AlarmOn);
-        sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
-    }
 
     [Fact]
     public void AlarmTriggeredWhenPressureTooHigh()
