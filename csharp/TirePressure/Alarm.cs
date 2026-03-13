@@ -2,8 +2,8 @@
 
 public class Alarm(ISensor sensor, double minValue, double maxValue)
 {
-    bool _alarmOn = false;
-    private long _alarmCount = 0;
+    bool _alarmOn;
+    private long _alarmCount;
 
 
     public void Check()
@@ -16,8 +16,5 @@ public class Alarm(ISensor sensor, double minValue, double maxValue)
         }
     }
 
-    public bool AlarmOn
-    {
-        get { return _alarmOn; }
-    }
+    public bool AlarmOn => _alarmOn;
 }
