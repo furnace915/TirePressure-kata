@@ -8,7 +8,7 @@ public class AlarmTest
 {
     
     [Fact]
-    public void AlarmIsOffByDefaultWithDefinedPressureBoundaries()
+    public void AlarmIsOffByDefault()
     {
         var sensor = new Sensor();
         var alarm = new Alarm(sensor, new PressureBoundary(2d, 4d));
@@ -21,11 +21,14 @@ public class AlarmTest
         var sensorMock = new Mock<ISensor>();
 
         sensorMock.Setup(s => s.PopNextPressurePsiValue())
-            .Returns(3d);
-        var pressureBoundaries = new PressureBoundary(2d, 4d);
-        var alarm = new Alarm(sensorMock.Object, pressureBoundaries);
+            .Returns(2d);
+
+        var alarm = new Alarm(sensorMock.Object, new PressureBoundary(2d, 4d));
         alarm.Check();
+        
         Assert.False(alarm.AlarmOn);
+        sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
+
     }
     
     [Fact]
@@ -35,10 +38,13 @@ public class AlarmTest
 
         sensorMock.Setup(s => s.PopNextPressurePsiValue())
             .Returns(16d);
-        var pressureBoundaries = new PressureBoundary(17d, 21d);
+        var pressureBoundaries = new PressureBoundary(17d, 19d);
         var alarm = new Alarm(sensorMock.Object, pressureBoundaries);
         alarm.Check();
+        
         Assert.True(alarm.AlarmOn);
+        sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
+
     }
     
     [Fact]
@@ -51,6 +57,7 @@ public class AlarmTest
 
         var alarm = new Alarm(sensorMock.Object, new PressureBoundary(17d, 21d));
         alarm.Check();
+        
         Assert.True(alarm.AlarmOn);
         sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
     }
