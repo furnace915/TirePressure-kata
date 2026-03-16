@@ -1,19 +1,14 @@
 ﻿namespace TirePressure;
 
-public class Alarm(ISensor sensor, double minValue, double maxValue)
+public class Alarm(ISensor sensor, PressureBoundary range)
 {
     bool _alarmOn;
     private long _alarmCount;
 
-    public Alarm(ISensor sensor, PressureBoundary range) : this(sensor, range.MinPressure, range.MaxPressure)
-    {
-    }
-
-
     public void Check()
     {
         var psiPressureValue = sensor.PopNextPressurePsiValue();
-        if (psiPressureValue < minValue || maxValue < psiPressureValue)
+        if (psiPressureValue < range.MinPressure || range.MaxPressure< psiPressureValue)
         {
             _alarmOn = true;
             _alarmCount += 1;
