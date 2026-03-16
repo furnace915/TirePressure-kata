@@ -14,7 +14,20 @@ public class AlarmTest
         var alarm = new Alarm(sensor, 2d, 4d);
         Assert.False(alarm.AlarmOn);
     }
+    
+    [Fact]
+    public void AlarmIsOffWhenPressureReadingWithinBoundaries()
+    {
+        var sensorMock = new Mock<ISensor>();
 
+        sensorMock.Setup(s => s.PopNextPressurePsiValue())
+            .Returns(3d);
+        var pressureBoundaries = new PressureBoundary(2d, 4d);
+        var alarm = new Alarm(sensorMock.Object, pressureBoundaries);
+        alarm.Check();
+        Assert.False(alarm.AlarmOn);
+    }
+    
     [Fact]
     public void AlarmTriggeredWhenPressureTooLow()
     {
