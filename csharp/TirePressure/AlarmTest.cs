@@ -37,9 +37,9 @@ public class AlarmTest
     [Fact]
     public void AlarmTriggeredWhenPressureReadingTooLow()
     {
-       MockPopNextPressurePsiValueFromSensor(16d);
-        var pressureBoundaries = new PressureBoundary(17d, 19d);
-        var alarm = new Alarm(_sensorMock.Object, pressureBoundaries);
+        MockPopNextPressurePsiValueFromSensor(16d);
+        
+        var alarm = new Alarm(_sensorMock.Object, new PressureBoundary(17d, 19d));
         alarm.Check();
         
         Assert.True(alarm.AlarmOn);
