@@ -8,12 +8,17 @@ public class Alarm(ISensor sensor, PressureBoundary range)
     public void Check()
     {
         var psiPressureValue = sensor.PopNextPressurePsiValue();
-        if (psiPressureValue < range.MinPressure || range.MaxPressure< psiPressureValue)
+        if (PressureIsOutsideTolerance(psiPressureValue))
         {
             _alarmOn = true;
             _alarmCount += 1;
         }
     }
-
+    
     public bool AlarmOn => _alarmOn;
+    
+    private bool PressureIsOutsideTolerance(double psiPressureValue)
+    {
+        return psiPressureValue < range.MinPressure || range.MaxPressure< psiPressureValue;
+    }
 }
