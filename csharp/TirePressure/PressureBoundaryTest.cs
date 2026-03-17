@@ -14,5 +14,13 @@ public class PressureBoundaryTest
         Assert.True(actual);
     }
     
+    [Fact]
+    public void PressureReadingIsTooLow()
+    {
+        var pressureBoundary =  new PressureBoundary(0.8, 1.0);
+        bool actual = pressureBoundary.IsWithinTolerance(0.7);
+        Assert.False(actual);
+    }
+    
 
 }
