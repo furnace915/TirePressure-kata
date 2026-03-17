@@ -8,11 +8,9 @@ public class Alarm(ISensor sensor, PressureBoundary range)
     public void Check()
     {
         var psiPressureValue = sensor.PopNextPressurePsiValue();
-        if (range.IsOutOfTolerance(psiPressureValue))
-        {
-            _alarmOn = true;
-            _alarmCount += 1;
-        }
+        if (!range.IsOutOfTolerance(psiPressureValue)) return;
+        _alarmOn = true;
+        _alarmCount += 1;
     }
     
     public bool AlarmOn => _alarmOn;
