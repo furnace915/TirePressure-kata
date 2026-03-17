@@ -1,0 +1,18 @@
+
+using Xunit;
+
+namespace TirePressure;
+
+public class PressureBoundaryTest
+{
+
+    [Fact]
+    public void PressureReadingIsWithinTolerance()
+    {
+        var pressureBoundary =  new PressureBoundary(0.8, 1.0);
+        bool actual = pressureBoundary.IsWithinTolerance(0.9);
+        Assert.True(actual);
+    }
+    
+
+}
