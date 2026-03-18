@@ -32,7 +32,7 @@ public class AlarmTest
         _alarm.Check();
         
         Assert.False(_alarm.AlarmOn);
-        _sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
+        VerifySensorCalledOnce();
 
     }
     
@@ -45,7 +45,7 @@ public class AlarmTest
         alarm.Check();
         
         Assert.True(alarm.AlarmOn);
-        _sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
+        VerifySensorCalledOnce();
 
     }
     
@@ -58,12 +58,17 @@ public class AlarmTest
         alarm.Check();
         
         Assert.True(alarm.AlarmOn);
-        _sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
+        VerifySensorCalledOnce();
     }
     
     private void MockPopNextPressurePsiValueFromSensor(double mockedReturnValue)
     {
         _sensorMock.Setup(s => s.PopNextPressurePsiValue())
             .Returns(mockedReturnValue);
+    }
+    
+    private void VerifySensorCalledOnce()
+    {
+        _sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
     }
 }
