@@ -7,17 +7,20 @@ namespace TirePressure;
 public class AlarmTest
 {
     private readonly Mock<ISensor> _sensorMock;
-    
+    private readonly PressureBoundary _pressureBoundary;
+    private readonly Alarm _alarm;
+
     public AlarmTest()
     {
         _sensorMock = new Mock<ISensor>();
+        _pressureBoundary = new PressureBoundary(2d, 4d);
+        _alarm = new Alarm(_sensorMock.Object, _pressureBoundary);
     }
     
     [Fact]
     public void AlarmIsOffByDefault()
     {
-        var sensor = new Sensor();
-        var alarm = new Alarm(sensor, new PressureBoundary(2d, 4d));
+        var alarm = new Alarm(new Sensor(), _pressureBoundary);
         Assert.False(alarm.AlarmOn);
     }
     
@@ -26,10 +29,9 @@ public class AlarmTest
     {
         MockPopNextPressurePsiValueFromSensor(3d);
 
-        var alarm = new Alarm(_sensorMock.Object, new PressureBoundary(2d, 4d));
-        alarm.Check();
+        _alarm.Check();
         
-        Assert.False(alarm.AlarmOn);
+        Assert.False(_alarm.AlarmOn);
         _sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Once);
 
     }
@@ -37,9 +39,9 @@ public class AlarmTest
     [Fact]
     public void AlarmTriggeredWhenPressureReadingTooLow()
     {
-        MockPopNextPressurePsiValueFromSensor(16d);
+        MockPopNextPressurePsiValueFromSensor(1d);
         
-        var alarm = new Alarm(_sensorMock.Object, new PressureBoundary(17d, 19d));
+        var alarm = new Alarm(_sensorMock.Object, _pressureBoundary);
         alarm.Check();
         
         Assert.True(alarm.AlarmOn);
@@ -50,9 +52,9 @@ public class AlarmTest
     [Fact]
     public void AlarmTriggeredWhenPressureReadingTooHigh()
     {
-       MockPopNextPressurePsiValueFromSensor(22d);
+       MockPopNextPressurePsiValueFromSensor(5d);
 
-        var alarm = new Alarm(_sensorMock.Object, new PressureBoundary(17d, 21d));
+        var alarm = new Alarm(_sensorMock.Object, _pressureBoundary);
         alarm.Check();
         
         Assert.True(alarm.AlarmOn);
