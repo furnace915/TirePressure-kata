@@ -10,24 +10,24 @@ public class PressureBoundaryTest
     public void PressureReadingIsWithinTolerance()
     {
         var pressureBoundary =  new PressureBoundary(0.8, 1.0);
-        bool actual = pressureBoundary.IsOutOfTolerance(0.9);
-        Assert.False(actual);
+        bool actual = pressureBoundary.IsWithinTolerance(0.9);
+        Assert.True(actual);
     }
     
     [Fact]
     public void PressureReadingIsTooLow()
     {
         var pressureBoundary =  new PressureBoundary(0.8, 1.0);
-        bool actual = pressureBoundary.IsOutOfTolerance(0.7);
-        Assert.True(actual);
+        bool actual = pressureBoundary.IsWithinTolerance(0.7);
+        Assert.False(actual);
     }
     
     [Fact]
     public void PressureReadingIsTooHigh()
     {
         var pressureBoundary =  new PressureBoundary(8d, 10d);
-        var actual = pressureBoundary.IsOutOfTolerance(11d);
-        Assert.True(actual);
+        var actual = pressureBoundary.IsWithinTolerance(11d);
+        Assert.False(actual);
     }
     
 
