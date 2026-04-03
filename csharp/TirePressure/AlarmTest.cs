@@ -1,5 +1,4 @@
-﻿using System;
-using Moq;
+﻿using Moq;
 using Xunit;
 
 namespace TirePressure;
@@ -25,6 +24,13 @@ public class AlarmTest
     }
     
     [Fact]
+    public void AlarmCountZeroByDefault()
+    {
+        var alarm = new Alarm(new Sensor(), _pressureBoundary);
+        Assert.Equal(0, alarm.AlarmCount);
+    }
+    
+    [Fact]
     public void AlarmIsOffWhenPressureReadingWithinBoundaries()
     {
         MockPopNextPressurePsiValueFromSensor(3d);
@@ -41,23 +47,21 @@ public class AlarmTest
     {
         MockPopNextPressurePsiValueFromSensor(1d);
         
-        var alarm = new Alarm(_sensorMock.Object, _pressureBoundary);
-        alarm.Check();
+        _alarm.Check();
         
-        Assert.True(alarm.AlarmOn);
+        Assert.True(_alarm.AlarmOn);
         VerifySensorCalledOnce();
 
     }
     
     [Fact]
     public void AlarmTriggeredWhenPressureReadingTooHigh()
-    {
-       MockPopNextPressurePsiValueFromSensor(5d);
-
-        var alarm = new Alarm(_sensorMock.Object, _pressureBoundary);
-        alarm.Check();
+    { 
+        MockPopNextPressurePsiValueFromSensor(5d);
+       
+        _alarm.Check();
         
-        Assert.True(alarm.AlarmOn);
+        Assert.True(_alarm.AlarmOn);
         VerifySensorCalledOnce();
     }
     

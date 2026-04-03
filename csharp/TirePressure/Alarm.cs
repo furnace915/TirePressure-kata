@@ -16,4 +16,5 @@ public class Alarm(ISensor sensor, PressureBoundary range)
     }
     
     public bool AlarmOn => _alarmOn;
+    public long AlarmCount => _alarmCount;
 }

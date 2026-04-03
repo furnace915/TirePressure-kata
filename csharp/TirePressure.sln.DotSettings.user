@@ -3,12 +3,13 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AMock_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003FLibrary_003FApplication_0020Support_003FJetBrains_003FRider2025_002E3_003Fresharper_002Dhost_003FSourcesCache_003F83f3959e20d0785c3fa5d87b307c4d4db562aea7947c46644fd16367df8d_003FMock_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/TestProjectMapping/=AEE68BE5_002DD906_002D4521_002DB9B6_002D2D199A344BBA/@EntryIndexedValue">AEE68BE5-D906-4521-B9B6-2D199A344BBA</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/CreateUnitTestDialog/TestTemplateMapping/=xUnit/@EntryIndexedValue">33ff99d8-b1ad-4ed5-a4fd-376b97c2c841</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4805f4fa_002Dfa80_002D4fac_002D841a_002D0213e0f760e4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PressureReadingIsTooLow" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4805f4fa_002Dfa80_002D4fac_002D841a_002D0213e0f760e4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PressureReadingIsTooLow" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::AEE68BE5-D906-4521-B9B6-2D199A344BBA::net9.0::TirePressure.PressureBoundaryTest&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::AEE68BE5-D906-4521-B9B6-2D199A344BBA::net9.0::TirePressure.AlarmTest.AlarmCountZeroByDefault&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8a2aeba5_002D3dc8_002D4aa8_002D9283_002D7be24c6ffd88/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8a2aeba5_002D3dc8_002D4aa8_002D9283_002D7be24c6ffd88/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;Solution /&gt;
 &lt;/SessionState&gt;</s:String>
 	</wpf:ResourceDictionary>
