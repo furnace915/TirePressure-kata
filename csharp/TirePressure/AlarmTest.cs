@@ -39,7 +39,6 @@ public class AlarmTest
         
         Assert.False(_alarm.AlarmOn);
         VerifySensorCalledOnce();
-
     }
     
     [Fact]
@@ -51,7 +50,6 @@ public class AlarmTest
         
         Assert.True(_alarm.AlarmOn);
         VerifySensorCalledOnce();
-
     }
     
     [Fact]
@@ -66,14 +64,33 @@ public class AlarmTest
     }
     
     [Fact]
-    public void AlarmCountIs1WhenPressureReadingTooHigh()
+    public void AlarmCountIs1When1PressureReadingTooHigh()
     { 
         MockPopNextPressurePsiValueFromSensor(5d);
        
         _alarm.Check();
         
         Assert.Equal(1,_alarm.AlarmCount);
+    }
+    
+    [Fact]
+    public void VerifyAlarmCountForMultipleAlarmChecks()
+    { 
+        _sensorMock.SetupSequence(m => m.PopNextPressurePsiValue())
+            .Returns(_pressureBoundary.MinPressure -1)
+            .Returns(_pressureBoundary.MaxPressure)
+            .Returns(_pressureBoundary.MaxPressure + 1);
+       
+        _alarm.Check(); // bad reading
+        Assert.Equal(1,_alarm.AlarmCount);
 
+        _alarm.Check(); // good reading
+        Assert.Equal(1,_alarm.AlarmCount);
+        
+        _alarm.Check(); // bad reading
+        Assert.Equal(2,_alarm.AlarmCount);
+        
+        _sensorMock.Verify(s => s.PopNextPressurePsiValue(), Times.Exactly(3));
     }
     
     private void MockPopNextPressurePsiValueFromSensor(double mockedReturnValue)
