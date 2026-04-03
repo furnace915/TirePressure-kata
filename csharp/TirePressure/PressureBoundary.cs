@@ -7,6 +7,6 @@ public class PressureBoundary(double minPressure, double maxPressure)
 
     public bool IsWithinTolerance(double reading)
     {
-        return reading > MinPressure && reading < MaxPressure;
+        return reading >= MinPressure && reading <= MaxPressure;
     }
 }

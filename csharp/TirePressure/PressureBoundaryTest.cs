@@ -30,5 +30,13 @@ public class PressureBoundaryTest
         Assert.False(actual);
     }
     
+    [Fact]
+    public void PressureReadingEqualsMaxBoundary()
+    {
+        var pressureBoundary =  new PressureBoundary(8d, 10d);
+        var actual = pressureBoundary.IsWithinTolerance(10d);
+        Assert.True(actual);
+    }
+    
 
 }
