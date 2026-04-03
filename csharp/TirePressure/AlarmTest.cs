@@ -65,6 +65,17 @@ public class AlarmTest
         VerifySensorCalledOnce();
     }
     
+    [Fact]
+    public void AlarmCountIs1WhenPressureReadingTooHigh()
+    { 
+        MockPopNextPressurePsiValueFromSensor(5d);
+       
+        _alarm.Check();
+        
+        Assert.Equal(1,_alarm.AlarmCount);
+
+    }
+    
     private void MockPopNextPressurePsiValueFromSensor(double mockedReturnValue)
     {
         _sensorMock.Setup(s => s.PopNextPressurePsiValue())
